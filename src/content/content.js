@@ -10,7 +10,10 @@ function getCurrentTime() {
 }
 // Listen for messages from popup
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    console.log('Content script received message:', message);
     if (message.type === "GET_TIMESTAMP") {
-        sendResponse({ time: getCurrentTime() });
+        const time = getCurrentTime();
+        console.log('Sending timestamp:', time);
+        sendResponse({ time });
     }
 });
