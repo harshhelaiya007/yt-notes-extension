@@ -1,20 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Video Notes",
+  "name": "YT Notes",
   "version": "1.0.0",
   "description": "Take timestamped notes from YouTube videos",
   "permissions": ["storage", "activeTab", "scripting"],
   "host_permissions": ["https://www.youtube.com/*"],
-  "background": {
-    "service_worker": "dist/background.js"
+  "action": {
+    "default_popup": "popup/popup.html"
   },
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],
-      "js": ["dist/content.js"]
+      "js": ["content/content.js"]
     }
-  ],
-  "action": {
-    "default_popup": "dist/popup.html"
-  }
+  ]
 }
