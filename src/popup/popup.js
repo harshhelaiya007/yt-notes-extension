@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
     saveBtn.addEventListener("click", async () => {
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
         chrome.tabs.sendMessage(tab.id, { type: "GET_TIMESTAMP" }, (response) => {
+            if(!noteInput.value !== '') return;
             saveNote(response.time, noteInput.value);
         });
     });
